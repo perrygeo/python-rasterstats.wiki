@@ -50,3 +50,5 @@ write.dbf(poly.dbf, "polygon_with_extraction.dbf")
 # Starspan
 
 # Grass
+
+# Postgis 2.0+
