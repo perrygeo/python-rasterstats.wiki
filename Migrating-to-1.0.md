@@ -20,6 +20,8 @@ Following the lead of rasterio, rasterstats deprecating the 6-element GDAL-style
     # after
     zonal_stats(..., affine=Affine.from_gdal(*gt)) 
 
+Old style will work until 1.0 with a deprecation warning. 
+
 ### return values for non-intersecting features
 
 Previously, non-intersecting features would return a numpy `NaN` for some, not all aggregate stats. This behavior is now better defined with `None` returned for all stats (except `count` which is `0`).
@@ -81,9 +83,9 @@ Instead of `__fid__` being appended to each result, use `geojson_out=True` to pr
 ### removal of copy_properties
 Instead of `copy_properties=True`, use `geojson_out=True` to preserve the entire feature including any properties. 
 
-### less verbose arguments for zonal_stats
-* `nodata_value` changed to `nodata`
-* `band_num` changed to `bands` (currently only single band accepted but preparing for multiband support)
+### arguments for zonal_stats parity with rasterio
+* `nodata_value` changed to `nodata` for consistency, old style will work until 1.0 with a deprecation warning.
+
 
 # 0.7 release
 
