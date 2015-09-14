@@ -6,11 +6,11 @@ As we move towards a stable 1.0 release it's important to get a few things clean
 This is a big one.
 
 ### Vector data
-We removed all dependencies on the osgeo bindings and now depend on **fiona** for vector IO. This means that if you relied on `osgeo.ogr` bindings to access non-file data sources such as postgis or wfs, you will need to write a wrapper function to convert those to GeoJSON-like Feature dictionaries yourself.
+We removed all dependencies on the `osgeo` bindings and now depend on `fiona` for vector IO. This means that if you relied on `osgeo.ogr` bindings to access non-file data sources such as postgis or wfs, you will need to write a wrapper function to convert those to GeoJSON-like Feature dictionaries yourself.
 
 ### Affine instead of geotransform
 
-Following the lead of rasterio, rasterstats is moving awauy from the 6-element GDAL-style geotransform tuples. Please update your code to use affine
+Following the lead of rasterio, rasterstats deprecating the 6-element GDAL-style geotransform tuples. Please update your code to use affine
 
     # before 
     gt = (244300.6, 25.5, 0.0, 1000868.8, 0.0, -25.5)
